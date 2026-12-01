@@ -3,8 +3,6 @@
   "legal_entity": "CyberNest Holdings LLC",
   "department": "CyberNest Labs (Internal Department)",
   "contact": "cybernestllc@gmail.com",
-  "ed25519_signer_key_id": "CN-ED25519-99AC51E14879E456",
-  "compliance_baseline": "CMMC 2.0 L1 (17/17) & L2 (NIST SP 800-171 Rev. 2 110/110) // FIPS 140-3 // EO 14028 SBOM",
   "repositories": [
     {
       "app_id": "CN-APP-01",

@@ -1,3 +1,5 @@
-# Exclude private internal governance documents from public GitHub Pages deployment
-Context/ProjDocs/ROOT_CONTEXT/Docs_Updated2026/Private/
+# Prevent accidental commits of raw Office documents and OS metadata
+*.docx
+*.xlsx
+*.pptx
 .DS_Store

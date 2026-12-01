@@ -45,21 +45,21 @@
         <span>[R&amp;D]</span>
       </div>
       <p>
-        <strong>CyberNest Labs</strong> is the internal research and software engineering department of <strong>CyberNest Holdings LLC</strong>. The department builds local-first, air-gapped security, network provisioning, peer-to-peer communication, and system diagnostic tools engineered with Rust, Python, Go, POSIX Shell, and HTMX/Textual.
+        <strong>CyberNest Labs</strong> is the internal research and software engineering department of <strong>CyberNest Holdings LLC</strong>. The department builds local-first, offline-capable security auditing, network provisioning, peer-to-peer communication, and system diagnostic tools engineered with Rust, Python, Go, Shell/Batch, and HTMX/Textual.
       </p>
       <p>
-        All software runs locally on loopback (<code>127.0.0.1</code>) without external cloud or CDN dependencies.
+        All web dashboards bind strictly to local loopback (<code>127.0.0.1</code> / <code>::1</code>) and terminal applications execute directly on-host with zero external cloud or CDN dependencies.
       </p>
     </section>
 
     <!-- SOFTWARE ARCHIVE INDEX -->
     <section class="panel" id="software-index">
       <div class="panel-header">
-        <span>Software Codebase Index (.zip Downloads)</span>
-        <span>[6_ARCHIVES]</span>
+        <span>Software Codebase Index (GitHub Downloads)</span>
+        <span>[6_REPOS]</span>
       </div>
       <p>
-        Download zipped source distributions of CyberNest Labs software below, or access the active GitHub repositories directly for the most up to date versions and source code. Each archive includes complete source code, build scripts, SBOM manifests, and developer handoff documentation.
+        Access public GitHub repositories or download live <code>main</code> source archives for CyberNest Labs software below. Each repository includes complete source code, dual-native build/launcher scripts, CISA-compliant SBOM manifests, and developer handoff documentation.
       </p>
       <div class="table-wrap">
         <table>
@@ -68,66 +68,58 @@
               <th>Software</th>
               <th>Description</th>
               <th>Stack</th>
-              <th class="num-right">Size</th>
-              <th>Download Archive</th>
+              <th>Download (.zip)</th>
               <th>GitHub Repository</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>BlackRoute-Web</strong></td>
-              <td>Web dynamic application security testing (DAST), HTTP/1.1 &amp; H2 crawler, DOM/header/secret auditor, and STIX/TAXII exporter.</td>
-              <td class="val-muted">Rust / Go / Python / sh / HTMX</td>
-              <td class="num-right val-muted">2.55 MB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/BlackRouteWebPublic-main.zip" download="BlackRouteWebPublic-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/BlackRouteWebPublic" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+              <td>Automated web DAST, bounded BFS attack-surface mapper (Rust spider &amp; Go topology fingerprinter), DOM/header/API/secret auditor, VIDS PDF reporter, and STIX/TAXII exporter.</td>
+              <td class="val-muted">Python / Rust / Go / Shell &amp; Batch / HTMX</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/BlackRouteWeb_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/BlackRouteWeb_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
             </tr>
             <tr>
               <td><strong>KwikLogPro</strong></td>
-              <td>Cross-platform (Pop!_OS Linux &amp; Windows) air-gapped system health auditor, parallel log parser, and hardware regression engine.</td>
-              <td class="val-muted">Go / Rust / Python / sh / HTMX</td>
-              <td class="num-right val-muted">174 KB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/KwikLogPro-main.zip" download="KwikLogPro-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/KwikLogPro" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
-            </tr>
-            <tr>
-              <td><strong>NestComm</strong></td>
-              <td>Decentralized peer-to-peer (<code>libp2p</code> DHT + Noise) encrypted synchronous and store-and-forward messaging application.</td>
-              <td class="val-muted">Go / Rust / sh / HTMX</td>
-              <td class="num-right val-muted">258 KB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/NestComm-main.zip" download="NestComm-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestComm" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
-            </tr>
-            <tr>
-              <td><strong>NestLink</strong></td>
-              <td>Peer-to-peer SSH stream multiplexer and NAT hole-punching tunnel utility for direct remote node troubleshooting.</td>
-              <td class="val-muted">Go / Rust / sh / HTMX</td>
-              <td class="num-right val-muted">4.91 MB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/NestLink-main.zip" download="NestLink-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestLink" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+              <td>Cross-platform (Linux &amp; Windows 10/11) local-first system health auditor, Rust mmap/EVTX log ingestion parser, and Python OLS hardware degradation diagnostic engine.</td>
+              <td class="val-muted">Go / Rust / Python / Shell &amp; Batch / HTMX</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/KwikLogPro_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/KwikLogPro_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
             </tr>
             <tr>
               <td><strong>NestPatch</strong></td>
-              <td>Single-IP automated VLAN provisioner and network switch hardening terminal application (Wired 802.3 &amp; Wireless 802.11w).</td>
-              <td class="val-muted">Python (Textual) / Rust / Go / sh</td>
-              <td class="num-right val-muted">173 KB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/NestPatch-main.zip" download="NestPatch-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestPatch" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+              <td>Air-gapped single-IP automated VLAN provisioner, DISA STIG switch/AP hardening terminal app (IEEE 802.3 &amp; 802.11w), Shannon entropy auditor, and 120s rollback dispatcher.</td>
+              <td class="val-muted">Python (Textual TUI) / Rust / Go / Shell &amp; Batch</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestPatch_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestPatch_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
             </tr>
             <tr>
-              <td><strong>NestSBOM</strong></td>
-              <td>Software Bill of Materials (SBOM) repository ingestion tool generating signed CycloneDX 1.5, SPDX 2.3, and Markdown ledgers.</td>
-              <td class="val-muted">Rust / Go / Python / sh / HTMX</td>
-              <td class="num-right val-muted">53 KB</td>
-              <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/NestSBOM-main.zip" download="NestSBOM-main.zip">Download .zip</a></td>
-              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestSBOM" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+              <td><strong>AutoDorker</strong></td>
+              <td>Local-first autonomous dork &amp; AST web-surface verification engine evaluating 295 DorkSet.csv rules locally with Rust BFS spidering, Shannon entropy, SimHash Soft-404 suppression, and VIDS Markdown/DOCX reporting.</td>
+              <td class="val-muted">Rust / Python / Go / Shell &amp; Batch / HTMX</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/AutoD0rker_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/AutoD0rker_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>NestComm</strong></td>
+              <td>Decentralized peer-to-peer (<code>libp2p</code> Kademlia DHT + Noise) end-to-end encrypted synchronous and AES-256-GCM store-and-forward messaging application.</td>
+              <td class="val-muted">Go / Rust / Shell &amp; Batch / HTMX</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestComm_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestComm_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
+            </tr>
+            <tr>
+              <td><strong>NestLink</strong></td>
+              <td>Peer-to-peer SSH stream multiplexer (<code>libp2p</code> Kademlia DHT + AutoNAT/DCUtR NAT hole punching) for direct encrypted remote node access via <code>127.0.0.1:2222</code>.</td>
+              <td class="val-muted">Go / Rust / Shell &amp; Batch / HTMX</td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestLink_Pub/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download .zip</a></td>
+              <td><a class="btn-bank" href="https://github.com/auxk0rd03/NestLink_Pub" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a></td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="mt-12">
-        <a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/index.html">Open Raw Archive Directory &amp; SHA-256 Checksums</a>
-        <a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/SHA256SUMS.txt" download="SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+        <a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/index.html">Open Repository &amp; Clone Directory</a>
       </p>
     </section>
 

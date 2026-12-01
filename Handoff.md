@@ -22,7 +22,7 @@ WebPageStatic/
 ├── Handoff.md                                          # Deployment and maintenance instructions
 ├── index.html                                          # Main Home page (GitHub Pages root entrypoint)
 ├── synth-ledger-ext.css                                # Minimal Webcore layout rules extending synth-ledger.css
-├── update_archive_index.sh                             # Shell script to sync .zip files & recompute SHA256SUMS.txt
+├── update_archive_index.sh                             # Shell script to verify all 6 live GitHub repo & main.zip endpoints
 ├── LandingPg/
 │   └── index.html                                      # Mirror Home page for /LandingPg/ path
 ├── AboutUs/
@@ -32,7 +32,7 @@ WebPageStatic/
 ├── Depts/
 │   ├── index.html                                      # Departments overview list
 │   ├── Labs_Landing/
-│   │   └── index.html                                  # CyberNest Labs page & Software .zip Download Index
+│   │   └── index.html                                  # CyberNest Labs page & Public GitHub Software Index
 │   ├── Farms_Landing/
 │   │   └── index.html                                  # CyberNest Farms page (HaaS, Hosting & Colocation)
 │   └── ADMD_Landing/
@@ -41,16 +41,9 @@ WebPageStatic/
     └── ProjDocs/
         ├── ROOT_CONTEXT/
         │   └── synth-ledger.css                        # Core theme stylesheet
-        └── SoftwareZips/                               # Downloadable Software .zip Index Directory
-            ├── index.html                              # Raw directory index of /SoftwareZips/
-            ├── SHA256SUMS.txt                          # SHA-256 checksums for all 6 .zip archives
-            ├── manifest.json                           # JSON metadata for the 6 archives
-            ├── BlackRouteWebPublic-main.zip
-            ├── KwikLogPro-main.zip
-            ├── NestComm-main.zip
-            ├── NestLink-main.zip
-            ├── NestPatch-main.zip
-            └── NestSBOM-main.zip
+        └── SoftwareZips/                               # Public GitHub Repository & Download Directory
+            ├── index.html                              # Direct GitHub repo, clone URL, and main.zip directory
+            └── manifest.json                           # JSON metadata for the 6 public repositories
 ```
 
 ---
@@ -103,76 +96,35 @@ Open `http://127.0.0.1:8000/index.html`.
 
 ---
 
-## 3. How to Update the Zipped Codebase Index (`CyberNest Labs`)
+## 3. CyberNest Labs Public GitHub Repository Index
 
-The downloadable `.zip` files for **CyberNest Labs** are served from `Context/ProjDocs/SoftwareZips/` and listed on:
+Software downloads for **CyberNest Labs** link directly to the live public GitHub repositories and their `archive/refs/heads/main.zip` archives (stale local `.zip` archives have been retired from this static site). They are listed on:
 * `Depts/Labs_Landing/index.html` (Main CyberNest Labs Software Index table)
-* `Context/ProjDocs/SoftwareZips/index.html` (Raw `/SoftwareZips/` directory table)
+* `Context/ProjDocs/SoftwareZips/index.html` (Direct GitHub Repository & Clone Directory)
+* `Context/ProjDocs/SoftwareZips/manifest.json` (`CYBERNEST_LABS_REPOSITORY_INDEX_V2`)
 
-### Updating an Existing Codebase `.zip`
+### Active Public GitHub Repositories
 
-1. Place your updated `.zip` file into its project folder under `Context/ProjDocs/<AppName>/` (or directly into `Context/ProjDocs/SoftwareZips/`).
-2. Run the helper script from the repository root:
-   ```bash
-   ./update_archive_index.sh
-   ```
-   This script copies the `.zip` files into `Context/ProjDocs/SoftwareZips/`, updates `Context/ProjDocs/SoftwareZips/SHA256SUMS.txt`, and prints the exact file size and new SHA-256 hash for each archive:
-   ```text
-   ARCHIVE FILENAME               | SIZE (BYTES) | SHA-256 DIGEST
-   --------------------------------------------------------------------------------
-   BlackRouteWebPublic-main.zip   | 2675557      | 1498a8711792dd0fa8dacd221067a2878a645d0aebe5b026f54cdcacca455130
-   KwikLogPro-main.zip            | 178072       | 27cfad218717f30cd47cbb5b77fe7a8d39d143cbc153fb2002a72927e8d590cb
-   NestComm-main.zip              | 264210       | e8d1f94b74ca14f7dffe2c5259e5fce601137565e754f614be757083b6e16a52
-   NestLink-main.zip              | 5152791      | da367642239d8201c33c4f4609e41d4801d19fa2d2f00fc3335cb443cb6706e0
-   NestPatch-main.zip             | 176839       | 268840edcc55bfbd9c2db77ca59e635ddaf6ce47a0fb6ba887cf7ffe800d4431
-   NestSBOM-main.zip              | 53881        | 4aafd856eb41817c8d25e54b3c6dd9ec6d01c1bd64b5c13baad6124e2e7d962a
-   --------------------------------------------------------------------------------
-   ```
-3. To pull fresh archives directly from GitHub repositories automatically, run:
-   ```bash
-   ./update_archive_index.sh --pull-github
-   ```
-4. Active Working GitHub Repositories:
-   * **BlackRouteWeb:** `https://github.com/auxk0rd03/BlackRouteWebPublic.git`
-   * **NestPatch:** `https://github.com/auxk0rd03/NestPatch.git`
-   * **NestLink:** `https://github.com/auxk0rd03/NestLink.git`
-   * **NestComm:** `https://github.com/auxk0rd03/NestComm.git`
-   * **NestSBOM:** `https://github.com/auxk0rd03/NestSBOM.git`
-   * **KwikLogPro:** `https://github.com/auxk0rd03/KwikLogPro.git`
-5. If the file size or SHA-256 hash changed, update the corresponding rows in:
-   * `Depts/Labs_Landing/index.html`
-   * `Context/ProjDocs/SoftwareZips/index.html`
-   * `Context/ProjDocs/SoftwareZips/manifest.json`
-6. Commit and push to `main`:
-   ```bash
-   git add Context/ProjDocs/SoftwareZips/ Depts/Labs_Landing/index.html
-   git commit -m "Update CyberNest Labs software archives and repository links"
-   git push
-   ```
+1. **BlackRoute-Web:** `https://github.com/auxk0rd03/BlackRouteWeb_Pub.git`
+2. **KwikLogPro:** `https://github.com/auxk0rd03/KwikLogPro_Pub.git`
+3. **NestPatch:** `https://github.com/auxk0rd03/NestPatch_Pub.git`
+4. **AutoDorker:** `https://github.com/auxk0rd03/AutoD0rker_Pub.git`
+5. **NestComm:** `https://github.com/auxk0rd03/NestComm_Pub.git`
+6. **NestLink:** `https://github.com/auxk0rd03/NestLink_Pub.git`
 
-### Adding a New Software `.zip` to the Index
+### Verifying Live GitHub Endpoints
 
-1. Copy the new `.zip` file (e.g., `NewTool-main.zip`) into `Context/ProjDocs/SoftwareZips/NewTool-main.zip`.
-2. Run `./update_archive_index.sh` to update `SHA256SUMS.txt` and print its size and SHA-256 hash.
-3. Add a new `<tr>` row to the table in `Depts/Labs_Landing/index.html`:
-   ```html
-   <tr>
-     <td><strong>NewTool</strong></td>
-     <td>Short description of what NewTool does.</td>
-     <td class="val-muted">Rust / Go / Python / sh</td>
-     <td class="num-right val-muted">150 KB</td>
-     <td><a class="btn-bank" href="../../Context/ProjDocs/SoftwareZips/NewTool-main.zip" download="NewTool-main.zip">Download .zip</a></td>
-   </tr>
-   ```
-4. Add a matching `<tr>` row to `Context/ProjDocs/SoftwareZips/index.html`:
-   ```html
-   <tr>
-     <td><a href="NewTool-main.zip" download="NewTool-main.zip">NewTool-main.zip</a></td>
-     <td class="num-right val-muted">150 KB</td>
-     <td class="val-muted"><code>YOUR_NEW_SHA256_HASH_HERE</code></td>
-     <td><a class="btn-bank" href="NewTool-main.zip" download="NewTool-main.zip">[DL]</a></td>
-   </tr>
-   ```
+Run the verification script from the repository root to confirm HTTP 200 responses for all 6 repository pages and `main.zip` archive downloads:
+
+```bash
+./update_archive_index.sh
+```
+
+### Adding a New Public Repository to the Index
+
+1. Add a new `<tr>` row to `Depts/Labs_Landing/index.html` with links to `https://github.com/auxk0rd03/<Repo>` and `https://github.com/auxk0rd03/<Repo>/archive/refs/heads/main.zip` (`target="_blank" rel="noopener noreferrer"`).
+2. Add a matching `<tr>` row to `Context/ProjDocs/SoftwareZips/index.html` with the repo link, `git clone` URL, and `main.zip` download button.
+3. Add the corresponding entry to `Context/ProjDocs/SoftwareZips/manifest.json`.
 
 ---
 
